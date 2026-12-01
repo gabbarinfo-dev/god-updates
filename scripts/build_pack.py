@@ -20,7 +20,11 @@ PUBLISHABLE_KEY = "sb_publishable_5UeUihiWPdxuA-eMKRnp1g_k-SPefiS"  # public, re
 FEEDS = {
     "openphish": "https://openphish.com/feed.txt",
     "urlhaus": "https://urlhaus.abuse.ch/downloads/text_online/",
+    "urlhaus_hosts": "https://urlhaus.abuse.ch/downloads/hostfile/",
+    "phishing_database_today": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-NEW-today.txt",
+    "phishing_database_links_today": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-links-NEW-today.txt",
 }
+MAX_DOMAINS = 60000
 
 # Shared sites where ONE page can be bad but the site itself is fine — block the exact link, never the whole site.
 SHARED_HOSTS = (
@@ -74,6 +78,9 @@ def main():
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
+            if line.startswith("127.0.0.1") or line.startswith("0.0.0.0"):
+                parts = line.split()
+                line = parts[1] if len(parts) > 1 else ""
             h = host_of(line)
             if not h or "." not in h:
                 continue
@@ -82,7 +89,8 @@ def main():
                 if len(urls) < MAX_URLS:
                     urls.add(line.split("#")[0][:300])
             else:
-                domains.add(h)  # includes raw-IP hosts
+                if len(domains) < MAX_DOMAINS:
+                    domains.add(h)  # includes raw-IP hosts
         counts[name] = n
 
     approved = fetch(f"{SUPABASE}/approved?select=kind,value", {"apikey": PUBLISHABLE_KEY})
