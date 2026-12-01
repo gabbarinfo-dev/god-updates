@@ -89,6 +89,9 @@ def main():
                 continue
             n += 1
             if is_shared(h):
+                # a shared site (e.g. sites.google.com) is only bad at one exact link — skip entries without a path
+                if "/" not in line.split("://", 1)[-1].rstrip("/"):
+                    continue
                 if len(urls) < MAX_URLS:
                     urls.add(line.split("#")[0][:300])
             else:
