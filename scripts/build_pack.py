@@ -99,25 +99,83 @@ def main():
                     domains.add(h)  # includes raw-IP hosts
         counts[name] = n
 
-    approved = fetch(f"{SUPABASE}/approved?select=kind,value", {"apikey": PUBLISHABLE_KEY})
-    a = 0
-    if approved:
+    # ---------- G.O.D users' reports: automatic levels ----------
+    # Manual lists from the G.O.D team (optional): approved = always block, never_block = never touch.
+    def rows(path):
+        t = fetch(f"{SUPABASE}/{path}", {"apikey": PUBLISHABLE_KEY})
         try:
-            for row in json.loads(approved):
-                v = str(row.get("value", "")).strip().lower()
-                if row.get("kind") == "number":
-                    d = re.sub(r"[^\d+]", "", v)
-                    if len(re.sub(r"\D", "", d)) >= 8:
-                        numbers.add(d if d.startswith("+") else ("+91" + d[-10:] if len(d) >= 10 else d)); a += 1
-                elif row.get("kind") == "link":
-                    h = host_of(v)
-                    if h and not is_shared(h):
-                        domains.add(h); a += 1
-                    elif v:
-                        urls.add(v); a += 1
-        except Exception as e:
-            print("approved list unreadable:", e, file=sys.stderr)
+            return json.loads(t) if t else []
+        except Exception:
+            return []
+
+    def norm_number(v):
+        d = re.sub(r"[^\d+]", "", str(v))
+        if d.startswith("+"):
+            return d
+        digits = re.sub(r"\D", "", d)
+        if len(digits) == 10:
+            return "+91" + digits
+        if len(digits) == 12 and digits.startswith("91"):
+            return "+" + digits
+        return d
+
+    never = {(r.get("kind"), (norm_number(r["value"]) if r.get("kind") == "number" else host_of(r.get("value", ""))))
+             for r in rows("never_block?select=kind,value")}
+
+    def protected_number(n):
+        digits = re.sub(r"\D", "", n)
+        local = digits[2:] if digits.startswith("91") and len(digits) == 12 else digits
+        return (len(local) < 10                                  # short codes, 100 / 112 / 1930 / bank sender IDs
+                or local.startswith(("1800", "1860", "1930"))    # toll-free helplines
+                or ("number", n) in never)
+
+    def protected_link(h):
+        return is_shared(h) or h.endswith((".gov.in", ".nic.in", ".gov", ".edu", ".ac.in")) or ("link", h) in never
+
+    warn_domains, warn_numbers = set(), set()
+    auto = {"warn": 0, "block": 0, "skipped_protected": 0}
+
+    raw = fetch(f"{SUPABASE}/rpc/auto_levels", {"apikey": PUBLISHABLE_KEY, "Content-Type": "application/json"})
+    # (GET on an RPC with no arguments works in PostgREST)
+    for r in (json.loads(raw) if raw else []):
+        try:
+            kind = r["kind"]; phones = int(r["phones"]); flagged = int(r["flagged_phones"]); not_scam = int(r["not_scam"])
+            first = time.mktime(time.strptime(r["first_reported"][:19], "%Y-%m-%dT%H:%M:%S"))
+            last = time.mktime(time.strptime(r["last_reported"][:19], "%Y-%m-%dT%H:%M:%S"))
+        except Exception:
+            continue
+        value = norm_number(r["value"]) if kind == "number" else host_of(r["value"])
+        if not value:
+            continue
+        if (kind == "number" and protected_number(value)) or (kind == "link" and protected_link(value)):
+            auto["skipped_protected"] += 1
+            continue
+        # LEVEL 2 — BLOCK: many phones, over time, mostly confirmed by G.O.D's own check, few "not a scam" votes
+        if phones >= 10 and flagged * 2 >= phones and (last - first) >= 2 * 3600 and not_scam * 4 < phones:
+            (numbers if kind == "number" else domains).add(value); auto["block"] += 1
+        # LEVEL 1 — WARN: a few phones, at least one confirmed by G.O.D, not mostly disputed
+        elif phones >= 2 and flagged >= 1 and not_scam * 2 < phones:
+            (warn_numbers if kind == "number" else warn_domains).add(value); auto["warn"] += 1
+    counts["auto_from_reports"] = auto
+
+    a = 0
+    for row in rows("approved?select=kind,value"):
+        v = str(row.get("value", "")).strip().lower()
+        if row.get("kind") == "number":
+            numbers.add(norm_number(v)); a += 1
+        elif row.get("kind") == "link":
+            h = host_of(v)
+            if h and not is_shared(h):
+                domains.add(h); a += 1
+            elif v:
+                urls.add(v); a += 1
     counts["approved_by_god_team"] = a
+
+    # never_block always wins
+    domains -= {v for k, v in never if k == "link"}
+    numbers -= {v for k, v in never if k == "number"}
+    warn_domains -= domains
+    warn_numbers -= numbers
 
     if not domains and not urls and not numbers:
         print("Nothing collected — keeping the previous pack.", file=sys.stderr)
@@ -130,6 +188,8 @@ def main():
         "domains": sorted(domains),
         "urls": sorted(urls),
         "numbers": sorted(numbers),
+        "warnDomains": sorted(warn_domains),
+        "warnNumbers": sorted(warn_numbers),
     }
     with open("site/pack.json", "w") as f:
         json.dump(pack, f, separators=(",", ":"))
@@ -138,7 +198,11 @@ def main():
 <body style="font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px">
 <h1>G.O.D — Guard On Device</h1><p>Public list of scam websites and numbers used by the G.O.D app by GabbarInfo.
 It contains no personal data and nobody's messages.</p>
-<p>Last updated: {pack['generated']} · {len(domains)} websites · {len(urls)} links · {len(numbers)} numbers</p>
+<p>Last updated: {pack['generated']} · {len(domains)} websites · {len(urls)} links · {len(numbers)} numbers blocked ·
+{len(warn_domains)} websites / {len(warn_numbers)} numbers with a warning</p>
+<p>Numbers and websites reported by G.O.D users get a <b>warning</b> after 2+ phones report them (and G.O.D confirmed it),
+and are <b>blocked</b> only after 10+ phones over 2+ hours. Entries expire after 30 days without new reports.
+Helplines, toll-free and government numbers are never blocked. Wrongly listed? Contact GabbarInfo.</p>
 <p><a href="pack.json">pack.json</a></p></body>""")
     print(json.dumps(pack["counts"]), len(domains), "domains", len(urls), "urls", len(numbers), "numbers")
 
