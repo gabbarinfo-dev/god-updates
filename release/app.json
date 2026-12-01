@@ -1,8 +1,8 @@
 {
- "versionCode": 12,
- "versionName": "0.8.1",
+ "versionCode": 13,
+ "versionName": "0.8.2",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "57770f99bad085426c8bbdab26abc311dfa81e98f9245f5e11134ff374691e19",
- "sizeMb": 9,
- "notes": "Smarter night-upload check (fewer false alarms), Report to Government button, and automatic official updates."
+ "sha256": "c7c159e9b7b700b756612c8200ad7cd9f72615ebebf486f3fc5389db84b49530",
+ "sizeMb": 10,
+ "notes": "Better QR camera (reads laptop and phone screens), paying personal QRs now works, smarter night-upload check, Report to Government, automatic updates."
 }
