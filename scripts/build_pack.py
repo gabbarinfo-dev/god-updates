@@ -21,6 +21,9 @@ FEEDS = {
     "openphish": "https://openphish.com/feed.txt",
     "urlhaus": "https://urlhaus.abuse.ch/downloads/text_online/",
     "urlhaus_hosts": "https://urlhaus.abuse.ch/downloads/hostfile/",
+    # Community-maintained mirrors (OpenPhish + PhishTank + PhishStats; URLhaus online hosts), no key needed
+    "phishing_filter": "https://malware-filter.gitlab.io/malware-filter/phishing-filter-hosts.txt",
+    "urlhaus_filter": "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts-online.txt",
     "phishing_database_today": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-NEW-today.txt",
     "phishing_database_links_today": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-links-NEW-today.txt",
 }
