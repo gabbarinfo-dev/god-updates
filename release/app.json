@@ -1,8 +1,8 @@
 {
- "versionCode": 20,
- "versionName": "0.8.9",
+ "versionCode": 21,
+ "versionName": "0.9.0",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "f2cfcf94d1802830861086cdc3f16aad0a697fa4c5ebbbcf14ce9c3214bd2b43",
+ "sha256": "62b043997413847b06479fb0b2caa61a45c1778328b95b4dc93ecce5f920d2f8",
  "sizeMb": 8,
- "notes": "Catches dangerous links hidden inside PDFs and QR codes inside pictures you receive. Genuine brochures and menus stay quiet."
+ "notes": "Updating is now simple: tap Update now, then Update in Android's box. Done."
 }
