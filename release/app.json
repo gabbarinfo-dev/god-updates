@@ -1,8 +1,8 @@
 {
- "versionCode": 21,
- "versionName": "0.9.0",
+ "versionCode": 22,
+ "versionName": "0.9.1",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "62b043997413847b06479fb0b2caa61a45c1778328b95b4dc93ecce5f920d2f8",
+ "sha256": "9d506353add5b6ca0f1036b3d69e4388c2ba934c6ac3e6d8f4f2f341553329f5",
  "sizeMb": 8,
- "notes": "Updating is now simple: tap Update now, then Update in Android's box. Done."
+ "notes": "After updating, G.O.D opens its home screen and tells you the update worked."
 }
