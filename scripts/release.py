@@ -12,10 +12,16 @@ out = os.path.join(root, "release")
 os.makedirs(out, exist_ok=True)
 data = open(apk, "rb").read()
 shutil.copyfile(apk, os.path.join(out, "GOD.apk"))
+# Each version also gets its own file name, so a phone that read app.json a minute ago still downloads
+# exactly the file that app.json describes (no "file changed on the way" when a newer version lands meanwhile).
+shutil.copyfile(apk, os.path.join(out, f"GOD-{code}.apk"))
+for f in os.listdir(out):  # keep only the last 3 versioned files
+    if f.startswith("GOD-") and f.endswith(".apk") and int(f[4:-4]) <= code - 3:
+        os.remove(os.path.join(out, f))
 info = {
     "versionCode": code,
     "versionName": name,
-    "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
+    "url": f"https://gabbarinfo-dev.github.io/god-updates/GOD-{code}.apk",
     "sha256": hashlib.sha256(data).hexdigest(),
     "sizeMb": round(len(data) / 1024 / 1024),
     "notes": notes,
