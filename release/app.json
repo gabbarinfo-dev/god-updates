@@ -1,8 +1,8 @@
 {
- "versionCode": 26,
- "versionName": "0.9.5",
+ "versionCode": 27,
+ "versionName": "0.9.6",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "af11e030ea0677eb4615ff5b62c5d1c22a81be0671e7965af4b10d9d627c582c",
+ "sha256": "c66d31baba4fc7afca3b95dd2ec1b77b9afcf682d948cc581d429fae418de5d0",
  "sizeMb": 2,
- "notes": "Samsung Translator and language packs (installed by Samsung Internet) are no longer flagged."
+ "notes": "Samsung Translator and language packs are recognised as Samsung's own. Update ready shows as soon as you open G.O.D."
 }
