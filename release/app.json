@@ -1,8 +1,8 @@
 {
- "versionCode": 13,
- "versionName": "0.8.2",
+ "versionCode": 15,
+ "versionName": "0.8.4",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "c7c159e9b7b700b756612c8200ad7cd9f72615ebebf486f3fc5389db84b49530",
- "sizeMb": 10,
- "notes": "Better QR camera (reads laptop and phone screens), paying personal QRs now works, smarter night-upload check, Report to Government, automatic updates."
+ "sha256": "48498d225e4d32bb6e877f277a05018a7fdd29cc9b74aad9095d8b8c1a516f01",
+ "sizeMb": 8,
+ "notes": "Samsung and other phone-maker apps (Translator, language packs) recognised as safe. Fewer false alarms."
 }
