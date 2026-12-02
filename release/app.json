@@ -1,8 +1,8 @@
 {
- "versionCode": 28,
- "versionName": "0.9.7",
+ "versionCode": 29,
+ "versionName": "0.9.8",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "10a1b6bc2ccf73a7688f89b5f2b534127f54e20c79cf9e795153f2e32cfc82f8",
+ "sha256": "b836f85ef4012131255ec0f4f27df63259fb7dd0fa26c8241b6674975851eb1d",
  "sizeMb": 2,
- "notes": "G.O.D now blocks the official AMTSO / EICAR security test pages and files."
+ "notes": "Update ready now shows as soon as you open G.O.D."
 }
