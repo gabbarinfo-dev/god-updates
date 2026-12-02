@@ -1,8 +1,8 @@
 {
- "versionCode": 15,
- "versionName": "0.8.4",
+ "versionCode": 16,
+ "versionName": "0.8.5",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "48498d225e4d32bb6e877f277a05018a7fdd29cc9b74aad9095d8b8c1a516f01",
+ "sha256": "2b854bb45953dfc1992ab9362a22ee2348176db47fb37ae582cc0a153423d57d",
  "sizeMb": 8,
- "notes": "Samsung and other phone-maker apps (Translator, language packs) recognised as safe. Fewer false alarms."
+ "notes": "Shows why an update didn't install, 'Check for G.O.D update' button, small shield at the top while G.O.D protects you 24x7."
 }
