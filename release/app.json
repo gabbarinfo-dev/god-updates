@@ -1,8 +1,8 @@
 {
- "versionCode": 16,
- "versionName": "0.8.5",
+ "versionCode": 17,
+ "versionName": "0.8.6",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "2b854bb45953dfc1992ab9362a22ee2348176db47fb37ae582cc0a153423d57d",
+ "sha256": "11d5759f12c088541f8cafbdbd750e8a347530e804ac6f123fc6816f2a4c2e32",
  "sizeMb": 8,
- "notes": "Shows why an update didn't install, 'Check for G.O.D update' button, small shield at the top while G.O.D protects you 24x7."
+ "notes": "Test of automatic update."
 }
