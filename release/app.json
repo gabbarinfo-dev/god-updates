@@ -1,8 +1,8 @@
 {
- "versionCode": 24,
- "versionName": "0.9.3",
+ "versionCode": 25,
+ "versionName": "0.9.4",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "853758ff7f113cd7758ab12a254b35e01e91d30eb4b6a217e0b7d0ac970bf41b",
+ "sha256": "6a1679a1f2da9ade0d540d14de820689e5f880113ab0393197b4ee8de7ada6a8",
  "sizeMb": 2,
- "notes": "G.O.D is now much smaller (2 MB) and its inner workings are locked against copying."
+ "notes": "Pause protection with the Family Lock PIN. Samsung's own add-on apps (Translator, language packs) are no longer flagged."
 }
