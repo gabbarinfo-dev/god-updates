@@ -1,8 +1,8 @@
 {
- "versionCode": 27,
- "versionName": "0.9.6",
+ "versionCode": 28,
+ "versionName": "0.9.7",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "c66d31baba4fc7afca3b95dd2ec1b77b9afcf682d948cc581d429fae418de5d0",
+ "sha256": "10a1b6bc2ccf73a7688f89b5f2b534127f54e20c79cf9e795153f2e32cfc82f8",
  "sizeMb": 2,
- "notes": "Samsung Translator and language packs are recognised as Samsung's own. Update ready shows as soon as you open G.O.D."
+ "notes": "G.O.D now blocks the official AMTSO / EICAR security test pages and files."
 }
