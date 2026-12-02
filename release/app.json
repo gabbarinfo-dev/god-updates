@@ -1,8 +1,8 @@
 {
- "versionCode": 25,
- "versionName": "0.9.4",
+ "versionCode": 26,
+ "versionName": "0.9.5",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "6a1679a1f2da9ade0d540d14de820689e5f880113ab0393197b4ee8de7ada6a8",
+ "sha256": "af11e030ea0677eb4615ff5b62c5d1c22a81be0671e7965af4b10d9d627c582c",
  "sizeMb": 2,
- "notes": "Pause protection with the Family Lock PIN. Samsung's own add-on apps (Translator, language packs) are no longer flagged."
+ "notes": "Samsung Translator and language packs (installed by Samsung Internet) are no longer flagged."
 }
