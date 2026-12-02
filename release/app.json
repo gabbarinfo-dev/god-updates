@@ -1,8 +1,8 @@
 {
- "versionCode": 18,
- "versionName": "0.8.7",
+ "versionCode": 19,
+ "versionName": "0.8.8",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "56c431ac61039dfc0b9b660c456a782beae6d912d82c7dc2900089bb263cdaf0",
+ "sha256": "c17528dbd4c6b6b9b639f8b93e7f424c76c350a8f2c09c385b7c429a28e81d24",
  "sizeMb": 8,
- "notes": "Update now installs with one tap. A waiting update blinks at the top of G.O.D until you install it."
+ "notes": "Updates install with one tap, with a backup button if Android blocks it. A waiting update blinks at the top of G.O.D."
 }
