@@ -1,8 +1,8 @@
 {
- "versionCode": 17,
- "versionName": "0.8.6",
+ "versionCode": 18,
+ "versionName": "0.8.7",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "11d5759f12c088541f8cafbdbd750e8a347530e804ac6f123fc6816f2a4c2e32",
+ "sha256": "56c431ac61039dfc0b9b660c456a782beae6d912d82c7dc2900089bb263cdaf0",
  "sizeMb": 8,
- "notes": "Test of automatic update."
+ "notes": "Update now installs with one tap. A waiting update blinks at the top of G.O.D until you install it."
 }
