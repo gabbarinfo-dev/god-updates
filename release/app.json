@@ -1,8 +1,8 @@
 {
- "versionCode": 29,
- "versionName": "0.9.8",
+ "versionCode": 30,
+ "versionName": "0.9.9",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "b836f85ef4012131255ec0f4f27df63259fb7dd0fa26c8241b6674975851eb1d",
+ "sha256": "6f64e9edf6ecf5df19f0d774953888af02fbf9be65359eb1593e73ee3717c5fc",
  "sizeMb": 2,
- "notes": "Update ready now shows as soon as you open G.O.D."
+ "notes": "The Check for update button now blinks green when an update is ready."
 }
