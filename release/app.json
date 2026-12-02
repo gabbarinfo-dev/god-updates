@@ -1,8 +1,8 @@
 {
- "versionCode": 19,
- "versionName": "0.8.8",
+ "versionCode": 20,
+ "versionName": "0.8.9",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "c17528dbd4c6b6b9b639f8b93e7f424c76c350a8f2c09c385b7c429a28e81d24",
+ "sha256": "f2cfcf94d1802830861086cdc3f16aad0a697fa4c5ebbbcf14ce9c3214bd2b43",
  "sizeMb": 8,
- "notes": "Updates install with one tap, with a backup button if Android blocks it. A waiting update blinks at the top of G.O.D."
+ "notes": "Catches dangerous links hidden inside PDFs and QR codes inside pictures you receive. Genuine brochures and menus stay quiet."
 }
