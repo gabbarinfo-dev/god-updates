@@ -1,8 +1,8 @@
 {
- "versionCode": 23,
- "versionName": "0.9.2",
+ "versionCode": 24,
+ "versionName": "0.9.3",
  "url": "https://gabbarinfo-dev.github.io/god-updates/GOD.apk",
- "sha256": "5a9f78a9b21a48286e86ad199c6044916f4f5f8e2b75f5e9d75d1617125e1d62",
- "sizeMb": 8,
- "notes": "Share any PDF or document to G.O.D to check it. Dangerous QR codes in screenshots are caught too."
+ "sha256": "853758ff7f113cd7758ab12a254b35e01e91d30eb4b6a217e0b7d0ac970bf41b",
+ "sizeMb": 2,
+ "notes": "G.O.D is now much smaller (2 MB) and its inner workings are locked against copying."
 }
