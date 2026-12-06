@@ -1,8 +1,8 @@
 {
- "versionCode": 33,
- "versionName": "1.0.2",
- "url": "https://gabbarinfo-dev.github.io/god-updates/GOD-33.apk",
- "sha256": "6eb42a492e2adffc8629543d804a4f4542b41ac488cc83967d991f9fd4f5539e",
+ "versionCode": 34,
+ "versionName": "1.0.3",
+ "url": "https://gabbarinfo-dev.github.io/god-updates/GOD-34.apk",
+ "sha256": "e218a0a0a225852fcaf638c2e88b72368c2898612715595229ea77f583f69415",
  "sizeMb": 2,
- "notes": "Fewer false alarms: real company reminders (Jio recharge, Google billing and Cloud emails) are no longer flagged. Asking you to call a number is now checked."
+ "notes": "Fewer false alarms on emails: genuine notices like Google Cloud are no longer flagged, and a '.online' website alone isn't treated as a scam. New: 'I trust this website' button."
 }
