@@ -1,8 +1,8 @@
 {
- "versionCode": 34,
- "versionName": "1.0.3",
- "url": "https://gabbarinfo-dev.github.io/god-updates/GOD-34.apk",
- "sha256": "e218a0a0a225852fcaf638c2e88b72368c2898612715595229ea77f583f69415",
+ "versionCode": 36,
+ "versionName": "1.1.1",
+ "url": "https://gabbarinfo-dev.github.io/god-updates/GOD-36.apk",
+ "sha256": "7d25dac1b1a15ccc1309df7304e348001209c4fe76ccbab5d3b166557873f187",
  "sizeMb": 2,
- "notes": "Fewer false alarms on emails: genuine notices like Google Cloud are no longer flagged, and a '.online' website alone isn't treated as a scam. New: 'I trust this website' button."
+ "notes": "New: App diary \u2014 every app installed or removed, with time, recorded silently (only real threats show an alert). WhatsApp/Telegram copy warnings."
 }
